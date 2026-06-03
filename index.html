@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>洛克王国 S2 异色抓取价格表</title>
+  <style>
+    :root {
+      --ink: #182030;
+      --muted: #69748a;
+      --line: rgba(255, 255, 255, .62);
+      --glass: rgba(255, 255, 255, .74);
+      --glass-strong: rgba(255, 255, 255, .88);
+      --blue: #4f9dff;
+      --pink: #ff7ab6;
+      --mint: #43d6b5;
+      --gold: #ffbf3f;
+      --purple: #8e7bff;
+      --shadow: 0 18px 48px rgba(60, 75, 130, .18);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 7%, rgba(255, 220, 118, .64), transparent 22rem),
+        radial-gradient(circle at 88% 14%, rgba(112, 204, 255, .66), transparent 24rem),
+        radial-gradient(circle at 28% 72%, rgba(255, 129, 188, .44), transparent 22rem),
+        linear-gradient(135deg, #f8fbff 0%, #edf5ff 46%, #fff2f8 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.95) 0 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(120,140,255,.26) 0 1px, transparent 1.7px);
+      background-size: 54px 54px, 86px 86px;
+      background-position: 0 0, 26px 20px;
+      opacity: .72;
+    }
+
+    .page {
+      position: relative;
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 22px 14px 42px;
+    }
+
+    .hero {
+      min-height: 260px;
+      display: grid;
+      align-items: end;
+      padding: 30px 18px 22px;
+      border-radius: 34px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.2)),
+        radial-gradient(circle at 80% 24%, rgba(255, 191, 63, .6), transparent 11rem),
+        radial-gradient(circle at 22% 30%, rgba(79, 157, 255, .55), transparent 16rem),
+        linear-gradient(130deg, rgba(142, 123, 255, .34), rgba(255, 122, 182, .22));
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      backdrop-filter: blur(24px);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: end;
+      width: 100%;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+      color: #4f5c7a;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.68);
+    }
+
+    h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(34px, 7vw, 72px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 660px;
+      color: #3f4b64;
+      font-size: 16px;
+      line-height: 1.75;
+      font-weight: 600;
+    }
+
+    .mascot {
+      width: min(32vw, 230px);
+      aspect-ratio: 1;
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 48% 44%, #fff 0 30%, transparent 31%),
+        radial-gradient(circle at 38% 40%, #272331 0 4%, transparent 4.4%),
+        radial-gradient(circle at 59% 42%, #272331 0 4%, transparent 4.4%),
+        radial-gradient(circle at 50% 59%, #ff7b8d 0 7%, transparent 7.5%),
+        radial-gradient(circle at 50% 50%, #77caff 0 44%, transparent 45%),
+        conic-gradient(from 30deg, #4f9dff, #8e7bff, #ff7ab6, #4f9dff);
+      border: 1px solid rgba(255,255,255,.74);
+      box-shadow: 0 18px 45px rgba(69, 118, 210, .24), inset 0 0 0 10px rgba(255,255,255,.38);
+      position: relative;
+    }
+
+    .mascot::before,
+    .mascot::after {
+      content: "";
+      position: absolute;
+      top: 12%;
+      width: 27%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #337fff, #9ddfff);
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      border-radius: 6px;
+    }
+
+    .mascot::before {
+      left: 16%;
+      transform: rotate(-34deg);
+    }
+
+    .mascot::after {
+      right: 16%;
+      transform: rotate(34deg);
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 16px 0 18px;
+      padding: 10px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.7);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 36px rgba(60,75,130,.12);
+      backdrop-filter: blur(22px);
+    }
+
+    .search {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      align-items: center;
+      min-height: 48px;
+      gap: 8px;
+      padding: 0 14px;
+      border-radius: 18px;
+      background: rgba(244, 248, 255, .88);
+      color: var(--muted);
+    }
+
+    .search input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 650;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      appearance: none;
+      border: 0;
+      white-space: nowrap;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(244, 248, 255, .88);
+      color: #556177;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+
+    .chip.active {
+      color: white;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      box-shadow: 0 10px 24px rgba(79,157,255,.32);
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .stat {
+      padding: 14px;
+      border-radius: 22px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 30px rgba(60,75,130,.1);
+      backdrop-filter: blur(18px);
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+
+    .section {
+      margin-top: 24px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 4px 12px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    .section-title span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .section-note {
+      margin: -4px 4px 12px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      color: #4f5c70;
+      background: rgba(255,255,255,.62);
+      border: 1px solid rgba(255,255,255,.74);
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 800;
+      backdrop-filter: blur(14px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      min-height: 236px;
+      padding: 14px;
+      border-radius: 26px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 34px rgba(60,75,130,.12);
+      backdrop-filter: blur(18px);
+      display: grid;
+      gap: 12px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 42px rgba(60,75,130,.18);
+    }
+
+    .pet-top {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 92px;
+      aspect-ratio: 1.14;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.38)), var(--tone);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.72), 0 10px 24px rgba(60,75,130,.12);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .name {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .category {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .types {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-height: 28px;
+    }
+
+    .type {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.68);
+      color: #4c5870;
+      font-size: 13px;
+      font-weight: 850;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.76);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .price {
+      font-size: 32px;
+      line-height: 1;
+      font-weight: 950;
+      color: #ff8b1a;
+      text-shadow: 0 2px 0 rgba(255,255,255,.85);
+      letter-spacing: 0;
+    }
+
+    .note {
+      max-width: 116px;
+      color: var(--muted);
+      text-align: right;
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .service {
+      padding: 16px;
+      border-radius: 24px;
+      background: var(--glass-strong);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 32px rgba(60,75,130,.1);
+      backdrop-filter: blur(16px);
+    }
+
+    .service h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      letter-spacing: 0;
+    }
+
+    .service strong {
+      font-size: 25px;
+      color: #ff8b1a;
+      letter-spacing: 0;
+    }
+
+    .service p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .calculator {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 12px;
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 28px;
+      background: rgba(255,255,255,.76);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+    }
+
+    .calculator h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+
+    .calc-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    select,
+    input[type="number"] {
+      min-height: 42px;
+      width: 100%;
+      border: 0;
+      outline: 0;
+      border-radius: 16px;
+      padding: 0 12px;
+      color: var(--ink);
+      background: rgba(244,248,255,.96);
+      font: inherit;
+      font-weight: 800;
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(244,248,255,.94);
+      color: #526078;
+      font-size: 13px;
+      font-weight: 850;
+      cursor: pointer;
+    }
+
+    .toggle input {
+      accent-color: var(--blue);
+    }
+
+    .total {
+      display: grid;
+      align-content: center;
+      min-height: 150px;
+      padding: 20px;
+      border-radius: 24px;
+      color: white;
+      background: linear-gradient(135deg, #4f9dff, #8e7bff 54%, #ff7ab6);
+      box-shadow: 0 18px 38px rgba(79,157,255,.25);
+    }
+
+    .total span {
+      font-size: 13px;
+      font-weight: 850;
+      opacity: .88;
+    }
+
+    .total strong {
+      margin-top: 8px;
+      font-size: 48px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .checkout {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 28px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .checkout h2 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      letter-spacing: 0;
+    }
+
+    .checkout p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 750;
+    }
+
+    .primary-btn,
+    .pay-btn,
+    .close-btn {
+      appearance: none;
+      border: 0;
+      min-height: 46px;
+      border-radius: 18px;
+      padding: 0 18px;
+      color: white;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #ff9f2f, #ff6a9a);
+      box-shadow: 0 14px 28px rgba(255,106,154,.28);
+      white-space: nowrap;
+    }
+
+    .pay-btn.wechat {
+      background: linear-gradient(135deg, #11c866, #09a84f);
+    }
+
+    .pay-btn.alipay {
+      background: linear-gradient(135deg, #2488ff, #0a6de8);
+    }
+
+    .close-btn {
+      color: #4f5c70;
+      background: rgba(244,248,255,.96);
+    }
+
+    .primary-btn:hover,
+    .pay-btn:hover,
+    .close-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(20, 28, 46, .42);
+      backdrop-filter: blur(20px);
+    }
+
+    .modal-card {
+      width: min(430px, 100%);
+      max-height: min(92vh, 760px);
+      overflow: auto;
+      padding: 18px;
+      border-radius: 30px;
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(255,255,255,.86);
+      box-shadow: 0 24px 70px rgba(20,28,46,.28);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+
+    .pay-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .qr-panel {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .qr-panel img {
+      width: 100%;
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 12px 30px rgba(60,75,130,.12);
+    }
+
+    .pay-tip {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 760;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      margin-top: 28px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 750;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 940px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .summary {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .service-grid,
+      .calculator {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        padding: 12px 10px 34px;
+      }
+
+      .hero {
+        min-height: 232px;
+        border-radius: 28px;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .mascot {
+        position: absolute;
+        right: 14px;
+        top: 18px;
+        width: 104px;
+        border-radius: 24px;
+        opacity: .92;
+      }
+
+      .hero p {
+        font-size: 14px;
+        max-width: 78%;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .card {
+        min-height: 218px;
+        padding: 12px;
+        border-radius: 22px;
+      }
+
+      .pet-top {
+        grid-template-columns: 78px 1fr;
+      }
+
+      .avatar {
+        width: 78px;
+        border-radius: 17px;
+      }
+
+      .name {
+        font-size: 16px;
+      }
+
+      .price {
+        font-size: 28px;
+      }
+
+      .note {
+        max-width: 88px;
+        font-size: 11px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .calc-controls {
+        grid-template-columns: 1fr;
+      }
+
+      .checkout {
+        grid-template-columns: 1fr;
+      }
+
+      .primary-btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .grid,
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+      .hero p {
+        max-width: 100%;
+      }
+
+      .mascot {
+        opacity: .28;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">S2 异色抓取 · 新价执行</div>
+          <h1>洛克王国<br />异色价格表</h1>
+          <p>20r、25r 赛季异色统一按 23r；40r 奇遇异色降至 26r；30r 通行证异色调整为 35r。</p>
+        </div>
+        <div class="mascot" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="筛选和搜索">
+      <div class="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="搜索精灵名或属性" />
+      </div>
+      <div class="chips" role="list">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="season">赛季异色</button>
+        <button class="chip" data-filter="encounter">奇遇异色</button>
+        <button class="chip" data-filter="pass">通行证异色</button>
+        <button class="chip" data-filter="services">附加服务</button>
+      </div>
+    </section>
+
+    <section class="summary" aria-label="价格概览">
+      <div class="stat"><span>赛季异色</span><strong>23r/只</strong></div>
+      <div class="stat"><span>赛季奇遇异色</span><strong>26r/只</strong></div>
+      <div class="stat"><span>通行证异色</span><strong>35r/只</strong></div>
+      <div class="stat"><span>跑全图</span><strong>23r/次</strong></div>
+    </section>
+
+    <section class="section pet-section" data-section="season">
+      <div class="section-title">
+        <h2>赛季异色</h2>
+        <span>原 20r/25r 统一 23r</span>
+      </div>
+      <div class="grid" id="seasonGrid"></div>
+    </section>
+
+    <section class="section pet-section" data-section="encounter">
+      <div class="section-title">
+        <h2>赛季奇遇异色</h2>
+        <span>原 40r 降至 26r</span>
+      </div>
+      <div class="grid" id="encounterGrid"></div>
+    </section>
+
+    <section class="section pet-section" data-section="pass">
+      <div class="section-title">
+        <h2>赛季战令异色</h2>
+        <span>原 30r 调整 35r</span>
+      </div>
+      <div class="grid" id="passGrid"></div>
+    </section>
+
+    <section class="section service-section" data-section="services">
+      <div class="section-title">
+        <h2>附加服务</h2>
+        <span>按图片二执行</span>
+      </div>
+      <div class="service-grid">
+        <article class="service" data-search="包球 附加 服务"><h3>包球</h3><strong>+5r/只</strong><p>需要包球时叠加到单只价格。</p></article>
+        <article class="service" data-search="包球加牵手 牵手 附加 服务"><h3>包球加牵手</h3><strong>+9r/只</strong><p>包球与牵手一起安排。</p></article>
+        <article class="service" data-search="全程托管 5只以上 5只以内 附加 服务"><h3>全程托管</h3><strong>6r / 10r</strong><p>5只以内全程托管 6r；5只及以上全程托管 10r。</p></article>
+        <article class="service" data-search="三只以上 歪 全送 附加 服务"><h3>3只以上</h3><strong>歪的全送</strong><p>达到数量后按规则赠送。</p></article>
+        <article class="service" data-search="跑全图 3k 4k 球 附加 服务"><h3>跑全图 3k-4k球</h3><strong>23r/次</strong><p>单次跑图价格。</p></article>
+      </div>
+    </section>
+
+    <section class="section service-section" data-section="services">
+      <div class="section-title">
+        <h2>开图鉴</h2>
+        <span>按编号区间计价</span>
+      </div>
+      <p class="section-note">注：每只按一只精灵计算，同一只精灵的进化形态不额外收费，补齐为止。</p>
+      <div class="service-grid">
+        <article class="service" data-search="开图鉴 1 100"><h3>1-100</h3><strong>0.5r/只</strong><p>低编号图鉴补齐。</p></article>
+        <article class="service" data-search="开图鉴 101 200"><h3>101-200</h3><strong>0.8r/只</strong><p>中段图鉴补齐。</p></article>
+        <article class="service" data-search="开图鉴 201 300"><h3>201-300</h3><strong>2.8r/只</strong><p>高段图鉴补齐。</p></article>
+        <article class="service" data-search="开图鉴 300以上"><h3>300以上</h3><strong>4.8r/只</strong><p>300 以上按高阶价格。</p></article>
+      </div>
+    </section>
+
+    <section class="calculator" aria-label="价格小算器">
+      <div>
+        <h2>价格小算器</h2>
+        <div class="calc-controls">
+          <label>类型
+            <select id="calcType">
+              <option value="23">赛季异色 23r</option>
+              <option value="26">赛季奇遇异色 26r</option>
+              <option value="35">通行证异色 35r</option>
+            </select>
+          </label>
+          <label>数量
+            <input id="calcCount" type="number" min="1" value="1" />
+          </label>
+          <label>跑全图次数
+            <input id="mapCount" type="number" min="0" value="0" />
+          </label>
+        </div>
+        <div class="toggle-row">
+          <label class="toggle"><input id="ball" type="checkbox" /> 包球 +5r/只</label>
+          <label class="toggle"><input id="hand" type="checkbox" /> 包球加牵手 +9r/只</label>
+          <label class="toggle"><input id="manage" type="checkbox" /> 全程托管 5只内6r / 5只及以上10r</label>
+        </div>
+      </div>
+      <div class="total">
+        <span>预估合计</span>
+        <strong id="totalPrice">23r</strong>
+      </div>
+    </section>
+
+    <section class="checkout" aria-label="确认购买">
+      <div>
+        <h2>确认购买</h2>
+        <p>确认金额后选择支付方式，页面会弹出对应收款码。</p>
+      </div>
+      <button class="primary-btn" id="buyBtn" type="button">确认购买</button>
+    </section>
+
+    <div class="modal hidden" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="payTitle">选择支付方式</h2>
+          <button class="close-btn" id="closePay" type="button">关闭</button>
+        </div>
+        <p class="pay-tip">当前小算器预估金额：<strong id="modalAmount">23r</strong>。请选择微信或支付宝，随后扫码付款。</p>
+        <div class="pay-options">
+          <button class="pay-btn wechat" data-pay="wechat" type="button">微信支付</button>
+          <button class="pay-btn alipay" data-pay="alipay" type="button">支付宝</button>
+        </div>
+        <div class="qr-panel hidden" id="qrPanel">
+          <p class="pay-tip" id="qrTitle">请扫码付款</p>
+          <img id="qrImage" src="" alt="收款码" />
+        </div>
+      </div>
+    </div>
+
+    <footer>价格以本页面展示为准；筛选、搜索、小算器和确认购买用于快速报价。</footer>
+  </main>
+
+  <script>
+    const pets = [
+      { name: "嘟嘟傻", category: "season", price: 23, old: "原 20r", types: ["毒"], img: "assets/pets/dudusha.jpg", tone: "#caa7ff" },
+      { name: "幽影树", category: "season", price: 23, old: "原 25r", types: ["幽", "草"], img: "assets/pets/youyingshu.jpg", tone: "#8ed9a8" },
+      { name: "恶魔叮", category: "season", price: 23, old: "原 20r", types: ["恶", "翼"], img: "assets/pets/emoding.jpg", tone: "#ff9cc0" },
+      { name: "菊花梨", category: "season", price: 23, old: "原 20r", types: ["萌"], img: "assets/pets/juhuali.jpg", tone: "#fff07a" },
+      { name: "公平鸽", category: "season", price: 23, old: "原 20r", types: ["普通"], img: "assets/pets/gongpingge.jpg", tone: "#b6d6e8" },
+      { name: "灵狐", category: "season", price: 23, old: "原 20r", types: ["火", "冰"], img: "assets/pets/linghu.jpg", tone: "#ffb36c" },
+      { name: "小夜", category: "season", price: 23, old: "原 25r", types: ["恶"], img: "assets/pets/xiaoye.jpg", tone: "#9aa5ff" },
+      { name: "小独角兽", category: "season", price: 23, old: "原 20r", types: ["光"], img: "assets/pets/xiaodujiaoshou.jpg", tone: "#d9f5ff" },
+      { name: "小丑公爵", category: "encounter", price: 26, old: "奇遇统一", types: ["恶"], img: "assets/pets/xiaochougongjue.jpg", tone: "#ffd1e6" },
+      { name: "小鼓象", category: "encounter", price: 26, old: "奇遇统一", types: ["机械"], img: "assets/pets/xiaoguxiang.jpg", tone: "#ffca7a" },
+      { name: "音碟叭", category: "encounter", price: 26, old: "奇遇统一", types: ["普通", "机械"], img: "assets/pets/yindieba.jpg", tone: "#8df0df" },
+      { name: "烟花伯爵", category: "encounter", price: 26, old: "奇遇统一", types: ["火", "毒"], img: "assets/pets/yanhuabojue.jpg", tone: "#ffc0a1" },
+      { name: "帅帅魔偶", category: "encounter", price: 26, old: "原 40r", types: ["幻"], img: "assets/pets/shuaishuaimoou.jpg", tone: "#bfc8ff" },
+      { name: "炫光迪迪", category: "encounter", price: 26, old: "原 40r", types: ["光", "电"], img: "assets/pets/xuanguangdidi.jpg", tone: "#d1f1ff" },
+      { name: "炫油海葵", category: "encounter", price: 26, old: "原 40r", types: ["水", "萌"], img: "assets/pets/xuanyouhaikui.jpg", tone: "#89e9e3" },
+      { name: "咕德帽帽", category: "encounter", price: 26, old: "原 40r", types: ["幽"], img: "assets/pets/gudemaomao.jpg", tone: "#c9a4ff" },
+      { name: "爆焰喷喷", category: "pass", price: 35, old: "原 30r", types: ["火", "龙"], img: "assets/pets/baoyanpenpen.jpg", tone: "#ff9a73" },
+      { name: "雪怪", category: "pass", price: 35, old: "原 30r", types: ["冰"], img: "assets/pets/xueguai.jpg", tone: "#d8f4ff" }
+    ];
+
+    const categoryNames = {
+      season: "赛季异色",
+      encounter: "赛季奇遇异色",
+      pass: "赛季战令异色"
+    };
+
+    const grids = {
+      season: document.querySelector("#seasonGrid"),
+      encounter: document.querySelector("#encounterGrid"),
+      pass: document.querySelector("#passGrid")
+    };
+
+    function petCard(pet) {
+      const search = [pet.name, categoryNames[pet.category], pet.types.join(" "), pet.price + "r"].join(" ");
+      return `
+        <article class="card pet-card" data-category="${pet.category}" data-search="${search}" style="--tone:${pet.tone}">
+          <div class="pet-top">
+            <div class="avatar"><img class="${pet.imgClass || ""}" src="${pet.img}" alt="${pet.name}" loading="lazy" /></div>
+            <div>
+              <h3 class="name">${pet.name}</h3>
+              <div class="category">${categoryNames[pet.category]}</div>
+            </div>
+          </div>
+          <div class="types">${pet.types.map(type => `<span class="type">${type}</span>`).join("")}</div>
+          <div class="price-row">
+            <div class="price">${pet.price}r</div>
+            <div class="note">${pet.old}<br />现价/只</div>
+          </div>
+        </article>
+      `;
+    }
+
+    pets.forEach(pet => {
+      grids[pet.category].insertAdjacentHTML("beforeend", petCard(pet));
+    });
+
+    const chips = document.querySelectorAll(".chip");
+    const searchInput = document.querySelector("#searchInput");
+    const petSections = document.querySelectorAll(".pet-section");
+    const serviceSections = document.querySelectorAll(".service-section");
+
+    let activeFilter = "all";
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      chips.forEach(chip => chip.classList.toggle("active", chip.dataset.filter === activeFilter));
+
+      document.querySelectorAll("[data-search]").forEach(item => {
+        const category = item.dataset.category || "services";
+        const matchesFilter = activeFilter === "all" || category === activeFilter || (activeFilter === "services" && !item.dataset.category);
+        const matchesQuery = !query || item.dataset.search.toLowerCase().includes(query);
+        item.classList.toggle("hidden", !(matchesFilter && matchesQuery));
+      });
+
+      petSections.forEach(section => {
+        const sectionName = section.dataset.section;
+        const hasVisibleCards = section.querySelectorAll(".pet-card:not(.hidden)").length > 0;
+        const sectionAllowed = activeFilter === "all" || activeFilter === sectionName;
+        section.classList.toggle("hidden", !(sectionAllowed && hasVisibleCards));
+      });
+
+      serviceSections.forEach(section => {
+        const hasVisibleServices = section.querySelectorAll(".service:not(.hidden)").length > 0;
+        const sectionAllowed = activeFilter === "all" || activeFilter === "services";
+        section.classList.toggle("hidden", !(sectionAllowed && hasVisibleServices));
+      });
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        activeFilter = chip.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+
+    const calcFields = ["calcType", "calcCount", "mapCount", "ball", "hand", "manage"].map(id => document.querySelector("#" + id));
+    const totalPrice = document.querySelector("#totalPrice");
+
+    function updateTotal() {
+      const base = Number(document.querySelector("#calcType").value);
+      const count = Math.max(1, Number(document.querySelector("#calcCount").value || 1));
+      const mapCount = Math.max(0, Number(document.querySelector("#mapCount").value || 0));
+      const ball = document.querySelector("#ball").checked ? 5 * count : 0;
+      const hand = document.querySelector("#hand").checked ? 9 * count : 0;
+      const manage = document.querySelector("#manage").checked ? (count >= 5 ? 10 : 6) : 0;
+      const total = base * count + ball + hand + manage + mapCount * 23;
+      totalPrice.textContent = `${total}r`;
+      return total;
+    }
+
+    calcFields.forEach(field => field.addEventListener("input", updateTotal));
+    calcFields.forEach(field => field.addEventListener("change", updateTotal));
+
+    const payModal = document.querySelector("#payModal");
+    const buyBtn = document.querySelector("#buyBtn");
+    const closePay = document.querySelector("#closePay");
+    const modalAmount = document.querySelector("#modalAmount");
+    const qrPanel = document.querySelector("#qrPanel");
+    const qrImage = document.querySelector("#qrImage");
+    const qrTitle = document.querySelector("#qrTitle");
+    const payCodes = {
+      wechat: { title: "微信支付收款码", img: "assets/wechat-pay.jpg" },
+      alipay: { title: "支付宝收款码", img: "assets/alipay.jpg" }
+    };
+
+    function openPayModal() {
+      modalAmount.textContent = `${updateTotal()}r`;
+      qrPanel.classList.add("hidden");
+      qrImage.removeAttribute("src");
+      payModal.classList.remove("hidden");
+    }
+
+    function closePayModal() {
+      payModal.classList.add("hidden");
+    }
+
+    buyBtn.addEventListener("click", openPayModal);
+    closePay.addEventListener("click", closePayModal);
+    payModal.addEventListener("click", event => {
+      if (event.target === payModal) closePayModal();
+    });
+
+    document.querySelectorAll("[data-pay]").forEach(button => {
+      button.addEventListener("click", () => {
+        const pay = payCodes[button.dataset.pay];
+        qrTitle.textContent = pay.title;
+        qrImage.src = pay.img;
+        qrImage.alt = pay.title;
+        qrPanel.classList.remove("hidden");
+      });
+    });
+
+    updateTotal();
+    applyFilters();
+  </script>
+</body>
+</html>
